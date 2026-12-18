@@ -2,6 +2,7 @@ export interface Game {
   id: string;
   title: string;
   published: boolean;
+  comingSoon?: boolean;
   mediaType: "image" | "video";
   mediaSrc: string;
   posterSrc?: string;
@@ -13,4 +14,15 @@ export interface Game {
   mediaFit?: "cover" | "contain";
 }
 
-export const games: Game[] = [];
+export const games: Game[] = [
+  {
+    id: "bull-bounce",
+    title: "Bull Bounce",
+    published: true,
+    comingSoon: true,
+    mediaType: "video",
+    mediaSrc: "/games/bull-bounce/gameplay.mp4",
+    posterSrc: "/games/bull-bounce/poster.webp",
+    mediaFit: "contain",
+  },
+];

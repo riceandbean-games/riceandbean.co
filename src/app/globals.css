@@ -178,6 +178,12 @@ a:focus-visible,
   text-wrap: balance;
 }
 
+.game-coming-soon {
+  color: var(--game-accent);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 750;
+}
+
 .store-badges { gap: 0.75rem; }
 
 .store-badge {

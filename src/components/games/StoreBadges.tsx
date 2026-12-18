@@ -22,7 +22,9 @@ function storeUrl(value: string | undefined, store: "apple" | "google") {
 export function StoreBadges({ game }: { game: Game }) {
   const apple = storeUrl(game.appStoreUrl, "apple");
   const google = storeUrl(game.googlePlayUrl, "google");
-  if (!apple && !google) return null;
+  if (!apple && !google) {
+    return game.comingSoon ? <p className="game-coming-soon">Coming Soon</p> : null;
+  }
 
   return (
     <div className="store-badges flex flex-wrap items-center">
