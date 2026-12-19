@@ -1,7 +1,7 @@
 import { languages, type Language } from "@/config/languages";
 import { assetPath } from "@/config/site";
 
-export function LanguageSwitcher({ language }: { language: Language }) {
+export function LanguageSwitcher({ language, paths }: { language: Language; paths?: Record<Language, string> }) {
   return (
     <details className="language-switcher">
       <summary className="language-trigger grid place-items-center" aria-label={languages[language].languagePicker}>
@@ -13,7 +13,7 @@ export function LanguageSwitcher({ language }: { language: Language }) {
       <ul className="language-options">
         {(["en", "tr"] as const).map((option) => (
           <li key={option}>
-            <a href={assetPath(languages[option].path)} hrefLang={option} lang={option} aria-current={language === option ? "page" : undefined}>
+            <a href={assetPath(paths?.[option] ?? languages[option].path)} hrefLang={option} lang={option} aria-current={language === option ? "page" : undefined}>
               {languages[option].label}
             </a>
           </li>

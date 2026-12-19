@@ -8,6 +8,7 @@ import type { Language } from "@/config/languages";
 import { phoneStyle, type PhoneSide } from "@/config/phone";
 import type { Game } from "@/data/games";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import { BullBounceLegalLinks } from "@/components/layout/BullBounceLegalLinks";
 import { PhoneMockup3D } from "./PhoneMockup3D";
 import { StoreBadges } from "./StoreBadges";
 
@@ -63,6 +64,7 @@ export function GameShowcase({ game, phoneSide, language }: { game: Game; phoneS
           </motion.h2>
           <motion.div className="reveal-motion" initial="hidden" animate={showContent ? "shown" : "hidden"} variants={infoVariants} transition={reduceMotion ? { duration: 0 } : { ...transition, delay: animation.infoDelay + animation.storeStagger }}>
             <StoreBadges game={game} />
+            {game.id === "bull-bounce" && <BullBounceLegalLinks language={language} />}
           </motion.div>
         </div>
       </div>

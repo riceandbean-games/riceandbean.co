@@ -120,6 +120,51 @@ a:focus-visible,
   inset: auto 0 0;
 }
 
+.bull-bounce-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.game-information .bull-bounce-legal-links { margin-top: 0.5rem; }
+.bull-bounce-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bull-bounce-legal-links a[aria-current="page"] { font-weight: 750; }
+
+.legal-header {
+  position: relative;
+  padding: 1.5rem max(var(--edge-inline), env(safe-area-inset-left));
+  padding-inline-end: 5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.legal-main { background: var(--brand-cream); color: var(--brand-dark); }
+.legal-document {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--edge-inline);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.legal-document h1 { color: var(--brand-purple); font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 850; line-height: 1.1; }
+.legal-document h2 { font-size: 1.25rem; font-weight: 750; line-height: 1.25; }
+.legal-game-name { font-weight: 750; }
+.legal-intro { margin-top: 0.85rem; font-size: 1.13rem; }
+.legal-document section { margin-top: 1.7rem; }
+.legal-document section p, .legal-document ul { margin-top: 0.5rem; }
+.legal-document ul { list-style: disc; padding-inline-start: 1.22rem; }
+.legal-document a { color: var(--brand-purple); text-decoration: underline; text-underline-offset: 0.2em; }
+.legal-document a:focus-visible { outline-color: var(--brand-purple); }
+.legal-document .bull-bounce-legal-links { justify-content: flex-start; margin-top: 1.8rem; border-top: 1px solid currentColor; }
+
 .site-copyright {
   min-width: 0;
   font-size: clamp(0.6875rem, 1.35vw, 0.8125rem);
