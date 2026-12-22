@@ -1,3 +1,5 @@
+import { juiceJamCopy } from "@/data/juiceJamLegal";
+import { juiceRoutes, type JuiceDocument } from "@/config/juiceJamLegal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguageSwitcher } from "@/components/brand/LanguageSwitcher";
@@ -25,28 +27,41 @@ export function resolveLegalDocument(slug: string, language: Language) {
   return document;
 }
 
-export function legalMetadata(document: LegalDocument, language: Language): Metadata {
-  const route = legalRoutes[document];
+type PageProps = { document: LegalDocument; juice?: false } | { document: JuiceDocument; juice: true };
+
+function details(props: PageProps, language: Language) {
+  return props.juice
+    ? { title: "Juice Jam 3D", route: juiceRoutes[props.document], data: juiceJamCopy[language][props.document] }
+    : { title: "Bull Bounce", route: legalRoutes[props.document], data: copy[language][props.document] };
+}
+
+export function legalMetadata(document: LegalDocument, language: Language) {
+  return gameMetadata({ document }, language);
+}
+
+export function gameMetadata(props: PageProps, language: Language): Metadata {
+  const { title, route, data } = details(props, language);
   const en = `${site.url}${route.en}`;
   const tr = `${site.url}${route.tr}`;
   return {
-    title: `Bull Bounce · ${legalLabels[language][document]} | ${site.name}`,
-    description: copy[language][document].summary,
+    title: `${title} · ${legalLabels[language][props.document]} | ${site.name}`,
+    description: data.summary,
     alternates: { canonical: language === "tr" ? tr : en, languages: { en, tr, "x-default": en } },
   };
 }
 
-export function BullBounceLegalPage({ document, language }: { document: LegalDocument; language: Language }) {
-  const data = copy[language][document];
+export function BullBounceLegalPage(props: PageProps & { language: Language }) {
+  const { document, language } = props;
+  const { title, route, data } = details(props, language);
   return (
     <>
       <header className="legal-header">
-        <a href={assetPath(`${languages[language].path}#game-bull-bounce`)}>{site.name}</a>
-        <LanguageSwitcher language={language} paths={legalRoutes[document]} />
+        <a href={assetPath(`${languages[language].path}${props.juice ? "" : "#game-bull-bounce"}`)}>{site.name}</a>
+        <LanguageSwitcher language={language} paths={route} />
       </header>
       <main className="legal-main">
         <article className="legal-document">
-          <p className="legal-game-name">Bull Bounce</p>
+          <p className="legal-game-name">{title}</p>
           <h1>{legalLabels[language][document]}</h1>
           <p className="legal-intro">{data.summary}</p>
           {data.sections.map((section) => (
@@ -60,7 +75,7 @@ export function BullBounceLegalPage({ document, language }: { document: LegalDoc
               )}
             </section>
           ))}
-          <BullBounceLegalLinks language={language} current={document} />
+          <BullBounceLegalLinks language={language} current={document} juice={props.juice} />
         </article>
       </main>
       <Footer mode="flow" language={language} />

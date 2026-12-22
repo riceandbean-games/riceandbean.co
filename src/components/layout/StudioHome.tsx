@@ -16,7 +16,7 @@ export async function StudioHome({ language }: { language: Language }) {
         <HeroSection showScrollIndicator={hasGames} language={language} />
         {GamesPortfolio && <GamesPortfolio games={publishedGames} language={language} />}
       </main>
-      <Footer mode={hasGames ? "flow" : "viewport"} language={language} />
+      <Footer showJuice mode={hasGames ? "flow" : "viewport"} language={language} />
     </div>
   );
 }

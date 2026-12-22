@@ -41,6 +41,8 @@ assert(html.includes(`href="${basePath}/tr/" hrefLang="tr"`), "Turkish language 
 assert(turkish.includes(`href="${basePath}/" hrefLang="en"`), "English language link is missing");
 
 const legalRoutes = [
+  ["/privacy/juice-jam-3d/", "/tr/gizlilik/juice-jam-3d/", "Privacy policy", "Gizlilik politikası"],
+  ["/terms/juice-jam-3d/", "/tr/kosullar/juice-jam-3d/", "Terms of service", "Kullanım koşulları"],
   ["/privacy/bull-bounce/", "/tr/gizlilik/bull-bounce/", "Privacy policy", "Gizlilik politikası"],
   ["/terms/bull-bounce/", "/tr/kosullar/bull-bounce/", "Terms of service", "Kullanım koşulları"],
   ["/support/bull-bounce/", "/tr/destek/bull-bounce/", "Support", "Destek"],

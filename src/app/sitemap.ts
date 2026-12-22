@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { legalDocuments, legalRoutes } from "@/config/bullBounceLegal";
+import { juiceRoutes } from "@/config/juiceJamLegal";
 import { languageUrls } from "@/config/languages";
 import { site } from "@/config/site";
 
@@ -11,8 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: languageUrls },
   }));
 
-  return [...home, ...legalDocuments.flatMap((document) => {
-    const routes = legalRoutes[document];
+  return [...home, ...[...legalDocuments.map((doc) => legalRoutes[doc]), ...Object.values(juiceRoutes)].flatMap((routes) => {
     const en = `${site.url}${routes.en}`;
     const tr = `${site.url}${routes.tr}`;
     return [en, tr].map((url) => ({ url, alternates: { languages: { en, tr, "x-default": en } } }));
