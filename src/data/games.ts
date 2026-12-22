@@ -25,4 +25,14 @@ export const games: Game[] = [
     posterSrc: "/games/bull-bounce/poster.webp",
     mediaFit: "contain",
   },
+  {
+    id: "juice-jam-3d",
+    title: "Juice Jam 3D",
+    published: true,
+    comingSoon: true,
+    mediaType: "video",
+    mediaSrc: "/games/juice-jam-3d/gameplay.mp4",
+    posterSrc: "/games/juice-jam-3d/poster.webp",
+    mediaFit: "contain",
+  },
 ];

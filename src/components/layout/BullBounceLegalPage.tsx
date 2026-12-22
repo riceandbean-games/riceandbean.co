@@ -56,7 +56,7 @@ export function BullBounceLegalPage(props: PageProps & { language: Language }) {
   return (
     <>
       <header className="legal-header">
-        <a href={assetPath(`${languages[language].path}${props.juice ? "" : "#game-bull-bounce"}`)}>{site.name}</a>
+        <a href={assetPath(`${languages[language].path}${props.juice ? "#game-juice-jam-3d" : "#game-bull-bounce"}`)}>{site.name}</a>
         <LanguageSwitcher language={language} paths={route} />
       </header>
       <main className="legal-main">

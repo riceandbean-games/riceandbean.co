@@ -64,6 +64,7 @@ export function GameShowcase({ game, phoneSide, language }: { game: Game; phoneS
           </motion.h2>
           <motion.div className="reveal-motion" initial="hidden" animate={showContent ? "shown" : "hidden"} variants={infoVariants} transition={reduceMotion ? { duration: 0 } : { ...transition, delay: animation.infoDelay + animation.storeStagger }}>
             <StoreBadges game={game} />
+            {game.id === "juice-jam-3d" && <BullBounceLegalLinks language={language} juice />}
             {game.id === "bull-bounce" && <BullBounceLegalLinks language={language} />}
           </motion.div>
         </div>
